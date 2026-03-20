@@ -22,13 +22,15 @@ You in Slack: `/expense-status EXP-2025-001234`
 Bot replies:
 ```text
 Expense Report Status
---------------------------------------------
+-------------------------------
 Report Number: EXP-2025-001234
+Report ID: 34656
+Created By: John Smith
+Creation Date: 15-MAR-2026
 Status: Approved
-Employee: John Smith
+Approver: Joseph
 Total Amount: USD 1,234.56
-Current Approver: N/A
---------------------------------------------
+------------------------------
 ```
 
 ---
@@ -100,7 +102,7 @@ sqlplus apps/password@host:1521/SID
 
 ## Step-by-Step Implementation
 
-### STEP 1: Create Slack App (10 min)
+### STEP 1: Create Slack App
 
 #### 1.1 Create New App
 
@@ -108,7 +110,7 @@ sqlplus apps/password@host:1521/SID
 2. Click "Create New App"
 3. Choose "From scratch"
 4. Fill in:
-   - App Name: `iExpenses Status Checker`
+   - App Name: `iExpenses AI Agent`
    - Workspace: Choose your workspace
 5. Click "Create App"
 
@@ -166,7 +168,7 @@ sqlplus apps/password@host:1521/SID
 
 ---
 
-### STEP 2: Get Oracle Connection Details (2 min)
+### STEP 2: Get Oracle Connection Details
 
 You need from your DBA:
 
@@ -189,7 +191,7 @@ sqlplus apps/password@10.20.30.40:1521/PROD
 
 ---
 
-### STEP 3: Install Python Packages (1 min)
+### STEP 3: Install Python Packages
 
 ```bash
 pip install slack-sdk slack-bolt cx_Oracle
@@ -203,7 +205,7 @@ python -c "import cx_Oracle; print('Oracle package installed')"
 
 ---
 
-### STEP 4: Upload Files to Oracle Apps Server (3 min)
+### STEP 4: Upload Files to Oracle Apps Server
 
 #### 4.1 Connect to Oracle Server
 
@@ -241,7 +243,7 @@ nano /home/applmgr/scripts/iexpenses-status/iexpenses_status_bot.py
 
 ---
 
-### STEP 5: Install Python Packages on Server (2 min)
+### STEP 5: Install Python Packages on Server
 
 ```bash
 # SSH to Oracle server as applmgr
@@ -273,7 +275,7 @@ python3 -m pip install slack-sdk slack-bolt cx_Oracle --user
 
 ---
 
-### STEP 6: Create Startup Script with Environment Variables (3 min)
+### STEP 6: Create Startup Script with Environment Variables
 
 Create a startup script that sets environment variables and runs the bot:
 
@@ -309,7 +311,7 @@ nano /home/applmgr/scripts/iexpenses-status/start_bot.sh
 
 ---
 
-### STEP 7: Test the Bot (1 min)
+### STEP 7: Test the Bot
 
 ```bash
 # Run the startup script
@@ -322,8 +324,7 @@ nano /home/applmgr/scripts/iexpenses-status/start_bot.sh
   iExpenses Status Checker Starting...
 ============================================================
 
-  Commands available:
-    /expense-status <report_number>
+  Commands available:/expense-status <report_number>
 
   Bot is running - press Ctrl+C to stop
 ============================================================
@@ -335,7 +336,7 @@ Leave this terminal open - bot runs while this session is active.
 
 ---
 
-### STEP 8: Run Bot in Background (Permanent) (2 min)
+### STEP 8: Run Bot in Background (Permanent)
 
 To keep the bot running even after you log out:
 
@@ -391,7 +392,7 @@ tail -f /home/applmgr/scripts/iexpenses-status/bot.log
 
 ---
 
-### STEP 9: Auto-Start on Server Reboot (Optional) (2 min)
+### STEP 9: Auto-Start on Server Reboot (Optional)
 
 To automatically start bot when server reboots:
 
@@ -414,7 +415,7 @@ crontab -l
 
 ---
 
-### STEP 10: Test in Slack (2 min)
+### STEP 10: Test in Slack
 
 #### 10.1 Invite Bot to Channel
 
@@ -449,15 +450,15 @@ Looking up expense report: EXP-2025-001234...
 **Then:**
 ```text
 Expense Report Status
-
---------------------------------------------
-
+-------------------------------
 Report Number: EXP-2025-001234
+Report ID: 34656
+Created By: John Smith
+Creation Date: 15-MAR-2026
 Status: Approved
-Employee: John Smith (12345)
+Approver: Joseph
 Total Amount: USD 1,234.56
-
---------------------------------------------
+------------------------------
 ```
 
 **IT WORKS!**
@@ -551,36 +552,6 @@ screen -r iexpenses-bot
 exit
 ```
 
----
-
-## Enhancements You Can Add
-
-### 1. Search by Employee
-```python
-@app.command("/my-expenses")
-def handle_my_expenses(ack, command, say):
-    # Query all reports for user
-    # Show list
-```
-
-### 2. Pending Reports (for Managers)
-```python
-@app.command("/pending-approvals")
-def handle_pending(ack, command, say):
-    # Query reports waiting for approval
-    # Show list
-```
-
-### 3. Date Range Search
-```python
-@app.command("/expenses-this-month")
-def handle_month(ack, command, say):
-    # Query reports from this month
-    # Show summary
-```
-
----
-
 ## Benefits
 
 **Before:**
@@ -602,12 +573,6 @@ def handle_month(ack, command, say):
 
 You now have a working Slack bot that checks Oracle iExpenses status in real-time!
 
-**Next steps:**
-1. Share with your team
-2. Gather feedback
-3. Add more features
-4. Enjoy the time savings!
-
 ---
 
 ## Complete Code
@@ -619,9 +584,3 @@ Get the complete code on GitHub: https://github.com/SrinivasaRaoDavuluri/iExpens
 ## Questions?
 
 Leave a comment below 
-
-**Happy automating!**
-
----
-
-*Built with love for Oracle EBS R12 users*
