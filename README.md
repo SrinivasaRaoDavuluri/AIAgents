@@ -442,7 +442,7 @@ ORDER BY creation_date DESC;
 
 **You'll see:**
 ```
-🔍 Looking up expense report: EXP-2025-001234...
+Looking up expense report: EXP-2025-001234...
 ```
 
 **Then:**
