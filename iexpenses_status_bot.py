@@ -37,7 +37,7 @@ def get_expense_status(report_identifier):
         SELECT 
             erh.report_header_id,
             erh.invoice_num,
-            ppf.full_name AS employee_name,
+            ppf.full_name AS Created By,
             ppf.employee_number,
             erh.description,
             erh.total,
@@ -50,7 +50,7 @@ def get_expense_status(report_identifier):
                 WHEN 'SAVED' THEN 'Saved (Draft)'
                 WHEN 'WITHDRAWN' THEN 'Withdrawn'
                 WHEN 'SUBMIT' THEN 'Submitted'
-                WHEN 'PENDING_MGMT_APPROVAL' THEN 'Pending Manager Approval'
+                WHEN 'PENDMGR' THEN 'Pending Manager Approval'
                 WHEN 'PENDING_PAYABLES_APPROVAL' THEN 'Pending Payables Approval'
                 WHEN 'PEND_HOLD' THEN 'On Hold'
                 ELSE erh.expense_status_code
@@ -166,15 +166,15 @@ def format_status_message(report_data):
     
     # Status emoji
     status_emoji = {
-        'APPROVED': '✅',
-        'PAID': '💰',
-        'REJECTED': '❌',
-        'SAVED': '📝',
-        'SUBMIT': '📤',
-        'PENDING_MGMT_APPROVAL': '⏳',
-        'PENDING_PAYABLES_APPROVAL': '⏳',
-        'WITHDRAWN': '🚫',
-        'PEND_HOLD': '⏸️'
+        'APPROVED':,
+        'PAID':,
+        'REJECTED': ,
+        'SAVED': ,
+        'SUBMIT': ,
+        'PENDMGR': ,
+        'PENDING_PAYABLES_APPROVAL': ,
+        'WITHDRAWN': ,
+        'PEND_HOLD': 
     }
     
     emoji = status_emoji.get(report_data['status_code'], '📄')
@@ -231,7 +231,7 @@ def handle_expense_status(ack, command, say):
     report_id = command['text'].strip()
     
     if not report_id:
-        say("❌ Please provide an expense report number or ID.\nUsage: `/expense-status EXP-2025-001234`")
+        say("Please provide an expense report number or ID.\nUsage: `/expense-status EXP-2025-001234`")
         return
     
     try:
@@ -246,16 +246,16 @@ def handle_expense_status(ack, command, say):
             message = format_status_message(report_data)
             say(message)
         else:
-            say(f"❌ Expense report not found: `{report_id}`\n\nPlease check:\n• Report number is correct\n• Report exists in the system")
+            say(f"Expense report not found: `{report_id}`\n\nPlease check:\n• Report number is correct\n• Report exists in the system")
     
     except Exception as e:
-        say(f"❌ Error retrieving expense status: {str(e)}")
+        say(f"Error retrieving expense status: {str(e)}")
         print(f"Error: {e}")
 
 # Start the app
 if __name__ == "__main__":
     print("=" * 60)
-    print("  🤖 iExpenses Status Checker Starting...")
+    print("  iExpenses Status Checker Starting...")
     print("=" * 60)
     print("\n  Commands available:")
     print("    /expense-status <report_number>")
