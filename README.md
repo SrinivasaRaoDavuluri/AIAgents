@@ -484,7 +484,7 @@ The bot queries these standard Oracle R12 tables:
 |------|---------|---------|
 | APPROVED | Approved | Ready for payment |
 | PAID | Paid | Payment complete |
-| PENDING_MGMT_APPROVAL | Pending Manager Approval | Waiting for manager |
+| PENDMGR | Pending Manager Approval | Waiting for manager |
 | REJECTED | Rejected | Report rejected |
 | SAVED | Draft | Not submitted |
 
