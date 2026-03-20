@@ -30,16 +30,6 @@ Current Approver: N/A
 ━━━━━━━━━━━━━━━━━━━━━
 ```
 
----
-
-## Time Required
-
-- **Setup:** 15 minutes
-- **Testing:** 5 minutes
-- **Total:** 20 minutes
-
----
-
 ## Prerequisites
 
 ### What You Need:
@@ -328,7 +318,7 @@ nano /home/applmgr/scripts/iexpenses-status/start_bot.sh
 **You should see:**
 ```
 ============================================================
-  🤖 iExpenses Status Checker Starting...
+  iExpenses Status Checker Starting...
 ============================================================
 
   Commands available:
@@ -463,22 +453,9 @@ Expense Report Status
 
 Report Number: EXP-2025-001234
 Status: Approved
-Employee: John Smith (12345)
+Created By: John Smith (12345)
 Total Amount: USD 1,234.56
-
-Details:
-• Description: Business Travel - March 2025
-• Created Date: 2025-03-15
-• Week Ending: 2025-03-17
-• Source: SelfService
-• Line Items: 5
-
-Recent Line Items:
-  1. Hotel - USD 500.00 (2025-03-15)
-  2. Airfare - USD 400.00 (2025-03-15)
-  3. Meals - USD 150.00 (2025-03-16)
-  4. Taxi - USD 100.00 (2025-03-16)
-  5. Other - USD 84.56 (2025-03-17)
+Approver: Robert
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```
@@ -525,7 +502,7 @@ fnd_user                       -- User data
 |---|---|---|---|
 | `APPROVED` | Approved | Ready for payment |
 | `PAID` | Paid | Payment processed |
-| `PENDING_MGMT_APPROVAL` | Pending Manager Approval | Waiting for manager |
+| `PENDMGR` | Pending Manager Approval | Waiting for manager |
 | `PENDING_PAYABLES_APPROVAL` | Pending Payables Approval | Waiting for AP team |
 | `REJECTED` | Rejected | Report rejected |
 | `SAVED` | Saved (Draft) | Not submitted yet |
@@ -678,78 +655,6 @@ screen -r iexpenses-bot
 exit
 ```
 
----
-
-## Sample Output Examples
-
-### Example 1: Approved Report
-```
-Expense Report Status
-Report Number: EXP-2025-001234
-Status: Approved
-Total Amount: USD 1,234.56
-```
-
-### Example 2: Pending Approval
-```
-Expense Report Status
-Report Number: EXP-2025-001235
-Status: Pending Manager Approval
-Current Approver: Sarah Johnson
-Total Amount: USD 2,345.67
-```
-
-### Example 3: Rejected Report
-```
-Expense Report Status
-Report Number: EXP-2025-001236
-Status: Rejected
-Total Amount: USD 500.00
-```
-
----
-
-## Next Steps - Enhancements
-
-### Add More Features:
-
-1. **Search by Employee**
-   ```
-   /my-expenses
-   → Shows all your expense reports
-   ```
-
-2. **Search by Date Range**
-   ```
-   /expenses-last-month
-   → Shows last month's reports
-   ```
-
-3. **Team Reports (Managers)**
-   ```
-   /team-expenses
-   → Shows pending reports for approval
-   ```
-
-4. **Notifications**
-   - Auto-notify when status changes
-   - Alert when report is approved
-   - Remind about pending submissions
-
----
-
-## Complete File List
-
-```
-iexpenses-status-checker/
-├── README.md                    ← This guide
-├── iexpenses_status_bot.py      ← Main code
-├── requirements.txt             ← Dependencies
-├── .env.example                ← Config template
-└── .gitignore                  ← Git protection
-```
-
----
 
 ## Security Best Practices
 
